@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Roadmap for Web Developers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #1e293b;
+            --accent-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-color: #f8fafc;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: var(--secondary-color);
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--accent-color);
+            text-align: center;
+        }
+        
+        .header-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .header-content p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background-color: var(--secondary-color);
+            padding: 1.2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            min-width: 150px;
+            border: 1px solid #334155;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+        
+        .phase-container {
+            margin-bottom: 3rem;
+        }
+        
+        .phase-header {
+            background-color: var(--secondary-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            border-left: 5px solid var(--accent-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .phase-header h2 {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .phase-header .phase-icon {
+            font-size: 1.5rem;
+        }
+        
+        .phase-duration {
+            background-color: var(--accent-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .module-card {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid #334155;
+            transition: var(--transition);
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.2rem;
+        }
+        
+        .module-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .module-status {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .status-btn {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            color: white;
+        }
+        
+        .pending {
+            background-color: var(--warning-color);
+        }
+        
+        .in-progress {
+            background-color: var(--accent-color);
+        }
+        
+        .complete {
+            background-color: var(--success-color);
+        }
+        
+        .module-content {
+            margin-bottom: 1.5rem;
+        }
+        
+        .module-outcome {
+            background-color: rgba(59, 130, 246, 0.1);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+            border-left: 3px solid var(--accent-color);
+        }
+        
+        .module-outcome h4 {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .resources-section {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #334155;
+        }
+        
+        .resources-title {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+        
+        .resource-link {
+            background-color: rgba(30, 41, 59, 0.7);
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            border: 1px solid #334155;
+        }
+        
+        .resource-link:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .career-path-section {
+            background-color: var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .career-path-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--accent-color);
+        }
+        
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .career-card {
+            background-color: var(--primary-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            border: 1px solid #334155;
+            transition: var(--transition);
+        }
+        
+        .career-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+        
+        .career-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--success-color);
+        }
+        
+        .career-salary {
+            color: var(--warning-color);
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        
+        .special-section {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 3rem;
+            border-left: 5px solid var(--success-color);
+        }
+        
+        .special-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--success-color);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .skill-item {
+            background-color: rgba(30, 41, 59, 0.5);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: var(--border-radius);
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #0da271;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .btn-warning:hover {
+            background-color: #d97706;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+        
+        .progress-bar-container {
+            height: 8px;
+            background-color: #334155;
+            border-radius: 4px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent-color);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .phase-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .header-content h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-container {
+                gap: 1rem;
+            }
+            
+            .stat-card {
+                min-width: 120px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stat-card {
+                min-width: 100px;
+                padding: 1rem;
+            }
+            
+            .resource-links {
+                flex-direction: column;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><i class="fas fa-shield-alt"></i> Cybersecurity Roadmap for Web Developers</h1>
+                <p>Fast, practical, and focused on real hacking skills, not theory. Designed specially for Web Developers like you (Chinu).</p>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-modules">0</div>
+                        <div class="stat-label">Total Modules</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completed-modules">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="inprogress-modules">0</div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pending-modules">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="overall-progress"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- Phase 1 -->
+        <section class="phase-container">
+            <div class="phase-header">
+                <h2><span class="phase-icon">✅</span> PHASE 1 — Foundations (2–3 Weeks)</h2>
+                <div class="phase-duration">Duration: 2-3 Weeks</div>
+            </div>
+            
+            <div class="module-grid">
+                <!-- Module 1 -->
+                <div class="module-card" data-module="phase1-module1">
+                    <div class="module-header">
+                        <div class="module-title">1. Learn Networking Basics</div>
+                        <div class="module-status">
+                            <button class="status-btn pending" data-status="pending">Pending</button>
+                            <button class="status-btn in-progress" data-status="in-progress">In Progress</button>
+                            <button class="status-btn complete" data-status="complete">Complete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <p>What is IP, DNS, DHCP, TCP vs UDP, Ports (80, 443, 22, 21, 3306, etc.), HTTP request/response, Cookies, sessions, tokens.</p>
+                        
+                        <div class="module-outcome">
+                            <h4><i class="fas fa-bullseye"></i> Outcome</h4>
+                            <p>You understand how data travels on the internet.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <div class="resources-title">
+                            <i class="fas fa-book"></i> Suggested Resources
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://www.youtube.com/playlist?list=PLIhvC56v63ILPDA2DQBv0IKzqsWTZxCkp" class="resource-link" target="_blank">
+                                <i class="fab fa-youtube"></i> Network Chuck
+                            </a>
+                            <a href="https://www.cloudflare.com/learning/network-layer/what-is-a-network/" class="resource-link" target="_blank">
+                                <i class="fas fa-globe"></i> Cloudflare Learning
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Module 2 -->
+                <div class="module-card" data-module="phase1-module2">
+                    <div class="module-header">
+                        <div class="module-title">2. Learn Linux (VERY IMPORTANT)</div>
+                        <div class="module-status">
+                            <button class="status-btn pending" data-status="pending">Pending</button>
+                            <button class="status-btn in-progress" data-status="in-progress">In Progress</button>
+                            <button class="status-btn complete" data-status="complete">Complete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <p>Commands you must know: cd, ls, cat, grep, find, chmod, chown, head, tail, ssh, wget, curl, sudo, systemctl.</p>
+                        
+                        <div class="module-outcome">
+                            <h4><i class="fas fa-bullseye"></i> Outcome</h4>
+                            <p>You can use any hacking tool like a pro.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <div class="resources-title">
+                            <i class="fas fa-book"></i> Suggested Resources
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://linuxjourney.com/" class="resource-link" target="_blank">
+                                <i class="fab fa-linux"></i> Linux Journey
+                            </a>
+                            <a href="https://www.udemy.com/course/linux-command-line-basics/" class="resource-link" target="_blank">
+                                <i class="fas fa-graduation-cap"></i> Udemy Course
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Module 3 -->
+                <div class="module-card" data-module="phase1-module3">
+                    <div class="module-header">
+                        <div class="module-title">3. Learn Cybersecurity Basics</div>
+                        <div class="module-status">
+                            <button class="status-btn pending" data-status="pending">Pending</button>
+                            <button class="status-btn in-progress" data-status="in-progress">In Progress</button>
+                            <button class="status-btn complete" data-status="complete">Complete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <p>CIA Triad, Types of hackers, Encryption basics, Firewalls, IDS, IPS, Social engineering basics.</p>
+                        
+                        <div class="module-outcome">
+                            <h4><i class="fas fa-bullseye"></i> Outcome</h4>
+                            <p>You understand the security ecosystem.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <div class="resources-title">
+                            <i class="fas fa-book"></i> Suggested Resources
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://tryhackme.com/path/outline/cybersecurity" class="resource-link" target="_blank">
+                                <i class="fas fa-shield-alt"></i> TryHackMe
+                            </a>
+                            <a href="https://www.coursera.org/learn/introduction-cybersecurity-cyber-attacks" class="resource-link" target="_blank">
+                                <i class="fas fa-graduation-cap"></i> Coursera
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Phase 2 -->
+        <section class="phase-container">
+            <div class="phase-header">
+                <h2><span class="phase-icon">✅</span> PHASE 2 — Web Hacking (1–1.5 Months)</h2>
+                <div class="phase-duration">Duration: 1-1.5 Months</div>
+            </div>
+            
+            <div class="module-grid">
+                <!-- Module 4 -->
+                <div class="module-card" data-module="phase2-module4">
+                    <div class="module-header">
+                        <div class="module-title">4. Master OWASP Top 10 (Most Important)</div>
+                        <div class="module-status">
+                            <button class="status-btn pending" data-status="pending">Pending</button>
+                            <button class="status-btn in-progress" data-status="in-progress">In Progress</button>
+                            <button class="status-btn complete" data-status="complete">Complete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <p>SQL Injection, XSS, Broken Authentication, IDOR, CSRF, SSRF, RCE, Directory Traversal.</p>
+                        
+                        <div class="module-outcome">
+                            <h4><i class="fas fa-bullseye"></i> Outcome</h4>
+                            <p>You can hack 70% of websites.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <div class="resources-title">
+                            <i class="fas fa-book"></i> Suggested Resources
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://portswigger.net/web-security" class="resource-link" target="_blank">
+                                <i class="fas fa-bug"></i> PortSwigger Web Academy
+                            </a>
+                            <a href="https://owasp.org/www-project-top-ten/" class="resource-link" target="_blank">
+                                <i class="fas fa-shield-alt"></i> OWASP Official
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Module 5 -->
+                <div class="module-card" data-module="phase2-module5">
+                    <div class="module-header">
+                        <div class="module-title">5. Practical Tools</div>
+                        <div class="module-status">
+                            <button class="status-btn pending" data-status="pending">Pending</button>
+                            <button class="status-btn in-progress" data-status="in-progress">In Progress</button>
+                            <button class="status-btn complete" data-status="complete">Complete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <p>Must-learn: Burp Suite (most important), Nmap, Nikto, Postman, Dirsearch/Gobuster, SQLmap.</p>
+                        
+                        <div class="module-outcome">
+                            <h4><i class="fas fa-bullseye"></i> Outcome</h4>
+                            <p>You can scan, find vulnerabilities, and exploit them.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <div class="resources-title">
+                            <i class="fas fa-book"></i> Suggested Resources
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://portswigger.net/burp" class="resource-link" target="_blank">
+                                <i class="fas fa-tools"></i> Burp Suite
+                            </a>
+                            <a href="https://nmap.org/book/toc.html" class="resource-link" target="_blank">
+                                <i class="fas fa-network-wired"></i> Nmap Guide
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Module 6 -->
+                <div class="module-card" data-module="phase2-module6">
+                    <div class="module-header">
+                        <div class="module-title">6. Learn API Security</div>
+                        <div class="module-status">
+                            <button class="status-btn pending" data-status="pending">Pending</button>
+                            <button class="status-btn in-progress" data-status="in-progress">In Progress</button>
+                            <button class="status-btn complete" data-status="complete">Complete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <p>Broken Object Level Authorization, Broken Authentication, Rate-limit bypass, JWT manipulation, API key leakage.</p>
+                        
+                        <div class="module-outcome">
+                            <h4><i class="fas fa-bullseye"></i> Outcome</h4>
+                            <p>Companies PAY HIGH for API security.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <div class="resources-title">
+                            <i class="fas fa-book"></i> Suggested Resources
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://apisecurity.io/" class="resource-link" target="_blank">
+                                <i class="fas fa-code"></i> API Security
+                            </a>
+                            <a href="https://github.com/OWASP/API-Security" class="resource-link" target="_blank">
+                                <i class="fab fa-github"></i> OWASP API Security
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Phase 3 -->
+        <section class="phase-container">
+            <div class="phase-header">
+                <h2><span class="phase-icon">✅</span> PHASE 3 — Real Hacking Skills (1 Month)</h2>
+                <div class="phase-duration">Duration: 1 Month</div>
+            </div>
+            
+            <div class="module-grid">
+                <!-- Module 7 -->
+                <div class="module-card" data-module="phase3-module7">
+                    <div class="module-header">
+                        <div class="module-title">7. Learn to Attack</div>
+                        <div class="module-status">
+                            <button class="status-btn pending" data-status="pending">Pending</button>
+                            <button class="status-btn in-progress" data-status="in-progress">In Progress</button>
+                            <button class="status-btn complete" data-status="complete">Complete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <p>How to create payloads, bypass WAF, escalate vulnerabilities, chain bugs (low → critical).</p>
+                        
+                        <div class="module-outcome">
+                            <h4><i class="fas fa-bullseye"></i> Outcome</h4>
+                            <p>Real hacker mindset.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <div class="resources-title">
+                            <i class="fas fa-book"></i> Suggested Resources
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://github.com/swisskyrepo/PayloadsAllTheThings" class="resource-link" target="_blank">
+                                <i class="fab fa-github"></i> PayloadsAllTheThings
+                            </a>
+                            <a href="https://book.hacktricks.xyz/" class="resource-link" target="_blank">
+                                <i class="fas fa-book-open"></i> HackTricks
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Module 8 -->
+                <div class="module-card" data-module="phase3-module8">
+                    <div class="module-header">
+                        <div class="module-title">8. Practice Platforms</div>
+                        <div class="module-status">
+                            <button class="status-btn pending" data-status="pending">Pending</button>
+                            <button class="status-btn in-progress" data-status="in-progress">In Progress</button>
+                            <button class="status-btn complete" data-status="complete">Complete</button>
+                        </div>
+                    </div>
+                    
+                    <div class="module-content">
+                        <p>Practice daily 1–2 hours on TryHackMe, Hack The Box, PortSwigger Web Academy, PicoCTF.</p>
+                        
+                        <div class="module-outcome">
+                            <h4><i class="fas fa-bullseye"></i> Outcome</h4>
+                            <p>Hands-on experience with realistic scenarios.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resources-section">
+                        <div class="resources-title">
+                            <i class="fas fa-book"></i> Suggested Resources
+                        </div>
+                        <div class="resource-links">
+                            <a href="https://tryhackme.com/" class="resource-link" target="_blank">
+                                <i class="fas fa-gamepad"></i> TryHackMe
+                            </a>
+                            <a href="https://www.hackthebox.com/" class="resource-link" target="_blank">
+                                <i class="fas fa-cube"></i> Hack The Box
+                            </a>
+                            <a href="https://portswigger.net/web-security" class="resource-link" target="_blank">
+                                <i class="fas fa-bug"></i> PortSwigger
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Career Path Section -->
+        <section class="career-path-section">
+            <h2 class="career-path-title">🛣️ Career Path Options</h2>
+            <div class="career-grid">
+                <div class="career-card">
+                    <h4>1. Web Pentester</h4>
+                    <p>Learn web hacking, API security, server misconfigurations.</p>
+                    <div class="career-salary">Salary: ₹8L–25L</div>
+                </div>
+                
+                <div class="career-card">
+                    <h4>2. AppSec Engineer</h4>
+                    <p>Secure coding, DevSecOps, CI/CD security.</p>
+                    <div class="career-salary">Salary: ₹12L–35L</div>
+                </div>
+                
+                <div class="career-card">
+                    <h4>3. Bug Bounty Hunter</h4>
+                    <p>Target real companies, unlimited earning potential.</p>
+                    <div class="career-salary">Unlimited Earnings</div>
+                </div>
+                
+                <div class="career-card">
+                    <h4>4. SOC Analyst</h4>
+                    <p>Easiest entry point into cybersecurity.</p>
+                    <div class="career-salary">Salary: ₹4L–10L</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Special Section -->
+        <section class="special-section">
+            <h2 class="special-title"><i class="fas fa-star"></i> Your Developer Advantage</h2>
+            <p>As a web developer, you are already 40–50% ahead. Your existing skills that help hacking:</p>
+            
+            <div class="skill-list">
+                <div class="skill-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Understanding of API</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Understanding of HTTP</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Understanding of cookies/session</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Understanding of server/client</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Understanding of JWT/auth</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Understanding of JavaScript</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 1.5rem; font-style: italic;">These make <strong>XSS, IDOR, Auth attacks, API hacking</strong> super easy for you.</p>
+        </section>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn" id="saveProgress">
+                <i class="fas fa-save"></i> Save Progress
+            </button>
+            <button class="btn btn-success" id="resetProgress">
+                <i class="fas fa-redo"></i> Reset Progress
+            </button>
+            <button class="btn btn-warning" id="exportProgress">
+                <i class="fas fa-download"></i> Export Progress
+            </button>
+        </div>
+    </main>
+    
+    <footer class="container">
+        <p>Roadmap Duration: 3–6 Months | Designed for Web Developers</p>
+        <p style="margin-top: 0.5rem;">Progress is saved automatically to your browser's local storage.</p>
+    </footer>
+    
+    <script>
+        // Data structure for all modules
+        const modules = [
+            { id: 'phase1-module1', title: 'Learn Networking Basics', status: 'pending' },
+            { id: 'phase1-module2', title: 'Learn Linux (VERY IMPORTANT)', status: 'pending' },
+            { id: 'phase1-module3', title: 'Learn Cybersecurity Basics', status: 'pending' },
+            { id: 'phase2-module4', title: 'Master OWASP Top 10 (Most Important)', status: 'pending' },
+            { id: 'phase2-module5', title: 'Practical Tools', status: 'pending' },
+            { id: 'phase2-module6', title: 'Learn API Security', status: 'pending' },
+            { id: 'phase3-module7', title: 'Learn to Attack', status: 'pending' },
+            { id: 'phase3-module8', title: 'Practice Platforms', status: 'pending' }
+        ];
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            setupEventListeners();
+            updateStats();
+        });
+        
+        // Load progress from localStorage
+        function loadProgress() {
+            const savedProgress = localStorage.getItem('cybersecurityRoadmapProgress');
+            
+            if (savedProgress) {
+                const progressData = JSON.parse(savedProgress);
+                
+                progressData.forEach(savedModule => {
+                    const moduleIndex = modules.findIndex(m => m.id === savedModule.id);
+                    if (moduleIndex !== -1) {
+                        modules[moduleIndex].status = savedModule.status;
+                        
+                        // Update UI for this module
+                        updateModuleUI(savedModule.id, savedModule.status);
+                    }
+                });
+            }
+            
+            updateStats();
+        }
+        
+        // Save progress to localStorage
+        function saveProgress() {
+            localStorage.setItem('cybersecurityRoadmapProgress', JSON.stringify(modules));
+            
+            // Show confirmation
+            showNotification('Progress saved successfully!', 'success');
+        }
+        
+        // Reset all progress
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                modules.forEach(module => {
+                    module.status = 'pending';
+                    updateModuleUI(module.id, 'pending');
+                });
+                
+                localStorage.removeItem('cybersecurityRoadmapProgress');
+                updateStats();
+                
+                showNotification('Progress reset successfully!', 'info');
+            }
+        }
+        
+        // Export progress as JSON
+        function exportProgress() {
+            const dataStr = JSON.stringify(modules, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = 'cybersecurity-roadmap-progress.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Progress exported successfully!', 'success');
+        }
+        
+        // Update module UI based on status
+        function updateModuleUI(moduleId, status) {
+            const moduleCard = document.querySelector(`[data-module="${moduleId}"]`);
+            if (!moduleCard) return;
+            
+            // Reset all status buttons
+            const statusButtons = moduleCard.querySelectorAll('.status-btn');
+            statusButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activate the correct status button
+            const activeBtn = moduleCard.querySelector(`.status-btn[data-status="${status}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                
+                // Update module status in data structure
+                const moduleIndex = modules.findIndex(m => m.id === moduleId);
+                if (moduleIndex !== -1) {
+                    modules[moduleIndex].status = status;
+                }
+            }
+            
+            // Auto-save after status change
+            saveProgress();
+            updateStats();
+        }
+        
+        // Update statistics
+        function updateStats() {
+            const totalModules = modules.length;
+            const completedModules = modules.filter(m => m.status === 'complete').length;
+            const inProgressModules = modules.filter(m => m.status === 'in-progress').length;
+            const pendingModules = modules.filter(m => m.status === 'pending').length;
+            
+            // Update stat numbers
+            document.getElementById('total-modules').textContent = totalModules;
+            document.getElementById('completed-modules').textContent = completedModules;
+            document.getElementById('inprogress-modules').textContent = inProgressModules;
+            document.getElementById('pending-modules').textContent = pendingModules;
+            
+            // Update progress bar
+            const progressPercentage = (completedModules / totalModules) * 100;
+            document.getElementById('overall-progress').style.width = `${progressPercentage}%`;
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Add click listeners to all status buttons
+            document.querySelectorAll('.status-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const moduleCard = this.closest('.module-card');
+                    const moduleId = moduleCard.getAttribute('data-module');
+                    const status = this.getAttribute('data-status');
+                    
+                    updateModuleUI(moduleId, status);
+                });
+            });
+            
+            // Add event listeners to control buttons
+            document.getElementById('saveProgress').addEventListener('click', saveProgress);
+            document.getElementById('resetProgress').addEventListener('click', resetProgress);
+            document.getElementById('exportProgress').addEventListener('click', exportProgress);
+            
+            // Auto-save when page is closed or refreshed
+            window.addEventListener('beforeunload', function() {
+                saveProgress();
+            });
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            // Remove any existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            // Style the notification
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 5px;
+                background-color: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-width: 300px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                z-index: 1000;
+                animation: slideIn 0.3s ease;
+            `;
+            
+            // Add close button style
+            const closeBtn = notification.querySelector('.notification-close');
+            closeBtn.style.cssText = `
+                background: none;
+                border: none;
+                color: white;
+                font-size: 24px;
+                cursor: pointer;
+                line-height: 1;
+                margin-left: 15px;
+            `;
+            
+            // Add animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Add close functionality
+            closeBtn.addEventListener('click', function() {
+                notification.style.animation = 'slideOut 0.3s ease forwards';
+                
+                // Add slideOut animation
+                const slideOutStyle = document.createElement('style');
+                slideOutStyle.textContent = `
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(slideOutStyle);
+                
+                setTimeout(() => {
+                    notification.remove();
+                    document.head.removeChild(slideOutStyle);
+                }, 300);
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    closeBtn.click();
+                }
+            }, 5000);
+            
+            document.body.appendChild(notification);
+        }
+        
+        // Add CSS for active status buttons
+        const activeButtonStyle = document.createElement('style');
+        activeButtonStyle.textContent = `
+            .status-btn.active {
+                box-shadow: 0 0 0 2px white;
+            }
+        `;
+        document.head.appendChild(activeButtonStyle);
+    </script>
+</body>
+</html>
